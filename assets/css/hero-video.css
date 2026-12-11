@@ -1,0 +1,267 @@
+/* Re:af corporate site — hero-video.css（2026/12/11 新設・同日 見出しだけの構成に改訂）
+   トップの Hero 映像（水の循環・半透明3D）と、Hero から移した「広報のハブ」図の配置。
+   style.css の後に読む。映像の再生は assets/js/hero-video.js。
+   絵コンテ：proto/storyboard_v2.html
+
+   構成：全面の映像の上に、企業メッセージ（見出し）だけを左下に置く
+   読みやすさ（白抜き切替）
+     明るいカット … 左下に白のぼかしを敷き、濃い文字
+     暗いカット   … 左下に濃いぼかしを敷き、白抜き文字。ナビとロゴも白に
+   つなぎ     … 長めのクロスフェード＋軽いズーム／ぼかし＋光のにじみ（.hv-glow）
+   ロゴの場面 … 毎周。ホワイトアウト → ロゴ → マークが枯れ葉色に風化して落ちる → 01 へ（.hv-logo） */
+
+.hv {
+  --hv-fade: 0.7s;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  padding: var(--header-h) 0 clamp(56px, 12svh, 128px);
+  overflow: hidden;
+  background: #FFFFFF;
+  isolation: isolate;
+}
+
+/* ---------- 映像の層（全面） ---------- */
+.hv-media,
+.hv-media__box {
+  position: absolute;
+  inset: 0;
+}
+
+.hv-media {
+  z-index: -3;
+  background: #FFFFFF;
+}
+
+.hv-media__box video,
+.hv-poster,
+.hv-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.hv-media__box video,
+.hv-still {
+  opacity: 0;
+  transition: opacity var(--hv-fade) ease;
+}
+
+.hv-media__box video.is-on,
+.hv-still.is-on {
+  opacity: 1;
+}
+
+.hv-poster {
+  transition: opacity 0.6s ease;
+}
+
+.hv.is-playing .hv-poster {
+  opacity: 0;
+}
+
+/* ---------- 見出しの下に敷くぼかし ---------- */
+/* 明るいカット：左下に白 */
+.hv-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: radial-gradient(ellipse 120% 62% at 0% 100%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.72) 42%, rgba(255, 255, 255, 0) 78%);
+  transition: opacity var(--hv-fade) ease;
+}
+
+/* 暗いカット：左下に濃い色＋上端（ナビの下）を少し濃く */
+.hv-dim {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(to bottom, rgba(35, 41, 46, 0.5) 0, rgba(35, 41, 46, 0) 160px),
+    radial-gradient(ellipse 120% 62% at 0% 100%, rgba(35, 41, 46, 0.78) 0%, rgba(35, 41, 46, 0.5) 45%, rgba(35, 41, 46, 0) 80%);
+  transition: opacity var(--hv-fade) ease;
+}
+
+@media (min-width: 768px) {
+  .hv-scrim {
+    background: radial-gradient(ellipse 78% 70% at 0% 100%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.66) 40%, rgba(255, 255, 255, 0) 76%);
+  }
+
+  .hv-dim {
+    background:
+      linear-gradient(to bottom, rgba(35, 41, 46, 0.5) 0, rgba(35, 41, 46, 0) 160px),
+      radial-gradient(ellipse 78% 70% at 0% 100%, rgba(35, 41, 46, 0.76) 0%, rgba(35, 41, 46, 0.46) 42%, rgba(35, 41, 46, 0) 78%);
+  }
+}
+
+.hv.is-dark .hv-scrim {
+  opacity: 0;
+}
+
+.hv.is-dark .hv-dim {
+  opacity: 1;
+}
+
+/* ---------- 見出し（企業メッセージだけ） ---------- */
+.hv-copy {
+  position: relative;
+  width: 100%;
+}
+
+.hv .hero__title {
+  margin-top: 0;
+  transition: color var(--hv-fade) ease, text-shadow var(--hv-fade) ease;
+}
+
+.hv.is-dark .hero__title {
+  color: #FFFFFF;
+  text-shadow: 0 2px 16px rgba(35, 41, 46, 0.5);
+}
+
+/* 改行：「広報を整えると、／会社はもっと強くなる。」
+   語のまとまり（hv-nw）の途中では折り返さない。狭い画面では「会社はもっと／強くなる。」で折る */
+.hv-nw {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .hv .hero__title {
+    /* 1行目（8文字＋余白）が必ず入る大きさまで縮める。390px 幅では 36px のまま */
+    font-size: min(var(--fs-hero), calc((100vw - 2 * var(--gutter)) / 8.4));
+  }
+}
+
+/* ---------- ヘッダー：暗いカットの間は白（スクロール後・メニュー展開中は通常） ---------- */
+.header {
+  transition: background-color var(--t-color), border-color var(--t-color), opacity 0.6s ease;
+}
+
+.header .logo img,
+.header .nav__link,
+.header .header__toggle {
+  transition: color var(--hv-fade, 0.7s) ease, filter var(--hv-fade, 0.7s) ease;
+}
+
+.hv-on-dark .header:not(.is-scrolled):not(.is-open) .nav__link,
+.hv-on-dark .header:not(.is-scrolled):not(.is-open) .header__toggle {
+  color: #FFFFFF;
+  text-shadow: 0 1px 8px rgba(35, 41, 46, 0.4);
+}
+
+/* ロゴの白版（logo_reaf_2026_white.png と同じ見え方） */
+.hv-on-dark .header:not(.is-scrolled):not(.is-open) .logo img {
+  filter: brightness(0) invert(1);
+}
+
+/* ロゴの場面の間は、ヘッダーを隠す（ロゴだけを見せる） */
+.hv-on-logo .header:not(.is-scrolled):not(.is-open) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- つなぎの光のにじみ（hero-video.js が強さを動かす） ---------- */
+.hv-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.hv-glow--white {
+  background: radial-gradient(ellipse 70% 60% at 55% 45%, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.55) 45%, rgba(255, 255, 255, 0) 80%);
+}
+
+.hv-glow--green {
+  background: radial-gradient(ellipse 60% 55% at 55% 50%, rgba(170, 230, 190, 1) 0%, rgba(46, 158, 91, 0.45) 45%, rgba(46, 158, 91, 0) 80%);
+}
+
+/* ---------- ロゴの場面（毎周）：白の無地にロゴ → マークが枯れ葉になって落ちる ---------- */
+/* 不透明度とロゴの出方は hero-video.js が秒数どおりに動かす */
+.hv-logo {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  background: #FFFFFF;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hv-logo.is-on {
+  visibility: visible;
+}
+
+.hv-logo__img {
+  width: min(280px, 56vw);
+  height: auto;
+  opacity: 0;
+}
+
+.hv-logo__fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ごく薄い地面の線 */
+.hv-logo__ground {
+  position: absolute;
+  left: 50%;
+  top: 74%;
+  width: min(560px, 84vw);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(to right, rgba(35, 41, 46, 0), rgba(35, 41, 46, 0.16) 30%, rgba(35, 41, 46, 0.16) 70%, rgba(35, 41, 46, 0));
+  opacity: 0;
+}
+
+/* ---------- 静止画（動きを減らす設定など）：白抜き文字＋左下だけ濃く（上端の帯はなし） ---------- */
+.hv.is-still .hv-dim {
+  background: radial-gradient(ellipse 120% 62% at 0% 100%, rgba(35, 41, 46, 0.78) 0%, rgba(35, 41, 46, 0.5) 45%, rgba(35, 41, 46, 0) 80%);
+}
+
+@media (min-width: 768px) {
+  .hv.is-still .hv-dim {
+    background: radial-gradient(ellipse 78% 70% at 0% 100%, rgba(35, 41, 46, 0.76) 0%, rgba(35, 41, 46, 0.46) 42%, rgba(35, 41, 46, 0) 78%);
+  }
+}
+
+/* ---------- 動きを減らす設定：静止画（木の全景） ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hv-media__box video {
+    display: none;
+  }
+}
+
+/* ---------- CONCEPT：広報のハブ図（Hero から移設） ---------- */
+.concept__hub {
+  width: 100%;
+  max-width: 440px;
+  margin-top: var(--sp-40);
+}
+
+@media (min-width: 1280px) {
+  .concept__intro {
+    display: grid;
+    grid-template-columns: 1fr 440px;
+    align-items: center;
+    gap: var(--sp-64);
+  }
+
+  .concept__hub {
+    margin-top: 0;
+  }
+}

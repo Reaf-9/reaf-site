@@ -1,0 +1,521 @@
+/* =====================================================================
+   Re:af corporate site — v5.css（2026/12/12 新設）
+   原稿 v5：動画より下の「雰囲気」（大きな余白・大きめの見出し・ふわっと入る・横スクロール）、
+   固定ボタン、お問い合わせフォーム、プライバシーポリシー、会社概要への代表メッセージ統合。
+   style.css（と index は hero-video.css）の後に読む。色・文字サイズ・余白は style.css のトークンだけを使う。
+   Hero（.hv 〜）には一切触れない。
+   ===================================================================== */
+
+/* ---------- 1. 余白と見出しを大きく ---------- */
+:root {
+  --sec-top: var(--sp-80);
+  --sec-bottom: var(--sp-80);
+  --fs-sec-en: var(--fs-48);
+  --fcta-bar: 72px;              /* スマホ固定バーの高さ（本文の下余白に使う） */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --sec-top: var(--sp-120);
+    --sec-bottom: var(--sp-120);
+    --fs-sec-en: var(--fs-64);
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --sec-top: var(--sp-160);
+    --sec-bottom: var(--sp-160);
+    --head-gap: var(--sp-80);
+    --fs-sec-en: var(--fs-96);
+  }
+}
+
+.sec-head__en {
+  line-height: var(--lh-hero);
+  letter-spacing: -0.01em;
+}
+
+.sec-head__ja {
+  margin-top: var(--sp-16);
+}
+
+/* 下層ページの見出し（h1）はさらに大きく */
+@media (min-width: 1280px) {
+  .page-head .sec-head__en {
+    font-size: var(--fs-128);
+  }
+}
+
+.page-head {
+  padding-top: calc(var(--header-h) + var(--sp-80));
+}
+
+@media (min-width: 1280px) {
+  .page-head {
+    padding-top: calc(var(--header-h) + var(--sp-120));
+  }
+}
+
+.page-head + .section--flush {
+  padding-top: var(--sp-64);
+}
+
+/* セクションの区切り：細い罫線を 1 本だけ（Hero の直後とお問い合わせの前は付けない） */
+main > .section + .section:not(#contact):not(.section--flush) {
+  border-top: var(--line) solid var(--c-light);
+}
+
+/* CONCEPT の冒頭（Hero から移した説明文） */
+.concept__lead {
+  max-width: 880px;
+  margin-bottom: var(--sp-64);
+  font-size: var(--fs-18);
+  line-height: var(--lh-body);
+}
+
+@media (min-width: 768px) {
+  .concept__lead {
+    font-size: var(--fs-21);
+  }
+}
+
+.lead--mt {
+  margin-top: var(--sp-16);
+}
+
+.block__sub {
+  margin-top: var(--sp-64);
+}
+
+/* ---------- 2. スクロールでふわっと入る（main.js が data-reveal を付ける） ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 3. 横スクロール（事例・お客様の声。サービスはスマホだけ） ---------- */
+.hscroll {
+  position: relative;
+  margin-top: var(--sp-40);
+}
+
+.hscroll__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 85%;
+  gap: var(--card-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 0;
+  padding-bottom: var(--sp-16);
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-gray3) transparent;
+  /* 右端は画面の端まで流す（コンテナの外へはみ出させる） */
+  margin-right: calc(var(--gutter) * -1);
+  padding-right: var(--gutter);
+}
+
+.hscroll__track:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 4px;
+}
+
+.hscroll__item {
+  scroll-snap-align: start;
+}
+
+.hscroll .card--small {
+  min-height: 220px;
+  justify-content: flex-end;
+}
+
+.hscroll .card--small p:last-child {
+  font-size: var(--fs-18);
+  font-weight: 600;
+  line-height: var(--lh-head);
+}
+
+.hscroll__nav {
+  display: flex;
+  justify-content: flex-start;   /* 右下は固定ボタンと重なるため左に置く */
+  gap: var(--sp-8);
+  margin-top: var(--sp-16);
+}
+
+.hscroll__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--btn-h);
+  height: var(--btn-h);
+  border: var(--line) solid var(--c-gray3);
+  border-radius: var(--r-pill);
+  background: var(--c-bg);
+  color: var(--c-text);
+  transition: border-color var(--t-color), opacity var(--t-color);
+}
+
+.hscroll__btn:hover {
+  border-color: var(--c-accent);
+}
+
+.hscroll__btn[disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.hscroll__btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (min-width: 768px) {
+  .hscroll__track {
+    grid-auto-columns: calc((100% - var(--card-gap)) / 2);
+  }
+
+  .hscroll .card--small {
+    min-height: 280px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hscroll__track {
+    grid-auto-columns: calc((100% - var(--card-gap) * 2) / 2.6);
+  }
+
+  .hscroll .card--small p:last-child {
+    font-size: var(--fs-21);
+  }
+}
+
+.hscroll--voice .voice {
+  height: 100%;
+}
+
+/* サービスのカード：スマホだけ横スクロール */
+@media (max-width: 767px) {
+  .cards--swipe {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: var(--sp-16);
+  }
+
+  .cards--swipe > * {
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- 4. 固定ボタン（ご相談はこちら／サービスを見る） ----------
+   PC（768px〜）：画面右下に縦 2 段。スマホ：画面下部の固定バー。
+   出る・消えるは main.js（トップは Hero を過ぎてから。お問い合わせ欄・フッターが見えている間は隠す） */
+.fcta {
+  position: fixed;
+  z-index: 90;
+  display: flex;
+  gap: var(--sp-8);
+  transition: opacity var(--t-move), transform var(--t-move), visibility 0s linear 0.3s;
+}
+
+.js .fcta:not(.is-shown) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.js .fcta.is-shown {
+  transition: opacity var(--t-move), transform var(--t-move), visibility 0s;
+}
+
+.fcta__btn {
+  justify-content: space-between;
+}
+
+@media (max-width: 767px) {
+  .fcta {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: var(--sp-8) var(--sp-16) calc(var(--sp-8) + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.94);
+    border-top: var(--line) solid var(--c-gray3);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .js .fcta:not(.is-shown) {
+    transform: translateY(100%);
+  }
+
+  .fcta__btn {
+    flex: 1;
+    height: var(--btn-h);
+    padding: 0 var(--sp-16);
+    gap: var(--sp-8);
+    font-size: var(--fs-13);
+  }
+
+  /* 固定バーで本文の最後が隠れないよう下余白をとる */
+  body.has-fcta {
+    padding-bottom: calc(var(--fcta-bar) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (min-width: 768px) {
+  .fcta {
+    right: var(--sp-24);
+    bottom: var(--sp-24);
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .js .fcta:not(.is-shown) {
+    transform: translateY(16px);
+  }
+
+  .fcta__btn {
+    box-shadow: 0 8px 24px rgba(35, 41, 46, 0.12);
+  }
+}
+
+/* ---------- 5. 会社概要：代表メッセージ ---------- */
+.company-message .photo--wide {
+  max-width: 880px;
+}
+
+.ceo-role {
+  max-width: 720px;
+  margin-top: var(--sp-32);
+  padding-top: var(--sp-24);
+  border-top: var(--line) solid var(--c-gray3);
+  color: var(--c-gray1);
+}
+
+.ceo-role strong {
+  display: block;
+  margin-bottom: var(--sp-8);
+  color: var(--c-text);
+}
+
+.toc.tags {
+  gap: var(--sp-8);
+}
+
+/* ---------- 6. お問い合わせ（フォームの見た目だけ。送信は system-build で実装） ---------- */
+.contact-layout {
+  display: grid;
+  gap: var(--sp-64);
+}
+
+@media (min-width: 1024px) {
+  .contact-layout {
+    grid-template-columns: 1fr 1.6fr;
+    align-items: start;
+  }
+
+  .form-notice {
+    position: sticky;
+    top: calc(var(--header-h) + var(--sp-24));
+  }
+}
+
+.form-notice {
+  padding: var(--box-pad);
+  border-radius: var(--r-24);
+  background: var(--c-light);
+}
+
+.form-notice__title {
+  margin-bottom: var(--sp-8);
+  font-size: var(--fs-card);
+  font-weight: 600;
+  line-height: var(--lh-head);
+}
+
+.form-notice__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-16);
+  margin-top: var(--sp-24);
+}
+
+.form-notice__note {
+  margin-top: var(--sp-16);
+  font-size: var(--fs-13);
+  color: var(--c-gray2);
+}
+
+.form {
+  display: grid;
+  gap: var(--sp-32);
+}
+
+.form__group {
+  display: grid;
+  gap: var(--sp-8);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.form__row {
+  display: grid;
+  gap: var(--sp-32);
+}
+
+@media (min-width: 768px) {
+  .form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form__label {
+  padding: 0;
+  font-weight: 600;
+  line-height: var(--lh-head);
+}
+
+.form__req {
+  display: inline-block;
+  margin-left: var(--sp-8);
+  padding: 0 var(--sp-8);
+  border-radius: var(--r-8);
+  background: var(--c-accent-strong);
+  font-size: var(--fs-11);
+  font-weight: 500;
+  line-height: 20px;
+  color: #FFFFFF;
+  vertical-align: middle;
+}
+
+.form__hint {
+  font-size: var(--fs-13);
+  color: var(--c-gray1);
+}
+
+.form__input {
+  width: 100%;
+  min-height: var(--btn-h);
+  padding: var(--sp-16);
+  border: var(--line) solid var(--c-gray2);
+  border-radius: var(--r-8);
+  background: var(--c-bg);
+  font: inherit;
+  color: var(--c-text);
+}
+
+.form__input:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 1px;
+  border-color: var(--c-accent-strong);
+}
+
+.form__textarea {
+  resize: vertical;
+}
+
+.form__choices {
+  display: grid;
+  gap: var(--sp-8);
+  margin-top: var(--sp-8);
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-16);
+  min-height: var(--btn-h);
+  padding: 0 var(--sp-16);
+  border: var(--line) solid var(--c-gray3);
+  border-radius: var(--r-8);
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--c-accent-strong);
+  background: var(--c-light);
+}
+
+.choice input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--c-accent-strong);
+}
+
+.form__submit {
+  display: grid;
+  gap: var(--sp-16);
+  justify-items: start;
+}
+
+.form__submit .btn[disabled] {
+  background: var(--c-gray3);
+  border-color: var(--c-gray3);
+  color: var(--c-text);
+  cursor: not-allowed;
+}
+
+/* ---------- 7. プライバシーポリシー ---------- */
+.policy {
+  max-width: 800px;
+}
+
+.policy__title {
+  margin-top: var(--sp-64);
+  margin-bottom: var(--sp-16);
+  font-size: var(--fs-card);
+  font-weight: 600;
+  line-height: var(--lh-head);
+}
+
+.list--disc {
+  margin-top: var(--sp-16);
+  padding-left: 1.4em;
+  list-style: disc;
+}
+
+.policy__date {
+  margin-top: var(--sp-64);
+  color: var(--c-gray1);
+}
+
+/* ---------- 8. 動きを減らす設定 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fcta,
+  .js .fcta.is-shown,
+  .js .fcta:not(.is-shown) {
+    transform: none;
+    transition: none;
+  }
+
+  .hscroll__track,
+  .cards--swipe {
+    scroll-behavior: auto;
+  }
+}
+
+.hscroll.is-static .hscroll__nav {
+  display: none;
+}
+
+/* ページ内リンクの着地点が固定ヘッダーに隠れないように */
+main [id] {
+  scroll-margin-top: calc(var(--header-h) + var(--sp-24));
+}

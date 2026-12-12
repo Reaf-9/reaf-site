@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/v5.css">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="icon" type="image/png" href="assets/img/favicon_reaf_2026.png">
 <link rel="apple-touch-icon" href="assets/img/favicon_reaf_2026.png">
 </head>
@@ -26,8 +28,7 @@
         <li><a class="nav__link" href="service.html">SERVICE</a></li>
         <li><a class="nav__link" href="cases.html" aria-current="page">CASES</a></li>
         <li><a class="nav__link" href="company.html">COMPANY</a></li>
-        <li><a class="nav__link" href="message.html">MESSAGE</a></li>
-        <li><a class="btn btn--primary btn--sm" href="index.html#contact">CONTACT<span class="btn__circle"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li><a class="btn btn--primary btn--sm" href="contact.html">CONTACT<span class="btn__circle"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
       </ul>
     </nav>
   </div>
@@ -70,7 +71,7 @@
       <dl class="dl">
         <div><dt>ご相談前の課題</dt><dd>SNSを運用しているが、効果が見えない。企画から投稿まで手が回らない。</dd></div>
         <div><dt>支援内容</dt><dd>ショート動画に特化（TikTokの企画・撮影・編集を月4本）／Meta・Google広告の運用とクリエイティブ制作</dd></div>
-        <div><dt>結果</dt><dd>イベント1回あたりの予約数が3件から8件に、広告のクリック単価が58円から6円になりました。</dd></div>
+        <div><dt>結果</dt><dd><!-- 8件はマサヒロ様確認済み（12/12）。比較前の数値・CPC は未確認のため不掲載 -->広告とショート動画を組み合わせ、完成見学会に8件のご予約をいただきました。</dd></div>
       </dl>
     </article>
 
@@ -186,16 +187,16 @@
       <p class="contact__title">まずは、現状を聞かせてください。</p>
       <p class="contact__lead">ご相談は無料です。オンラインでも対応します。</p>
       <div class="contact__entries">
-        <a class="entry" href="mailto:info@reaf-official.com?subject=%E3%80%90%E5%BA%83%E5%A0%B1%E3%83%BBHP%E3%81%AE%E7%9B%B8%E8%AB%87%E3%80%91">
+        <a class="entry" href="contact.html?type=koho">
           <span class="entry__title">広報・ホームページの相談<span class="btn__circle"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
           <span>SNS・広告・LINE・HP。何から手をつけるべきかから一緒に整理します</span>
         </a>
-        <a class="entry" href="mailto:info@reaf-official.com?subject=%E3%80%90AI%E3%83%BB%E6%A5%AD%E5%8B%99%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%AE%E7%9B%B8%E8%AB%87%E3%80%91">
+        <a class="entry" href="contact.html?type=ai">
           <span class="entry__title">AI・業務効率化の相談<span class="btn__circle"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
           <span>毎月ひとつ、業務を AI で回る形に。まずは困っている業務を教えてください</span>
         </a>
       </div>
-      <p class="contact__tel">TEL <a href="tel:0505538-6957">050-5538-6957</a>（平日 9:00〜18:00）</p>
+      <p class="contact__tel">TEL <a href="tel:05055386957">050-5538-6957</a>（平日 9:00〜18:00）</p>
     </div>
   </div>
 </section>
@@ -209,7 +210,7 @@
           <p class="footer__name">リーフ株式会社</p>
           <address class="footer__addr">
             〒677-0043 兵庫県西脇市下戸田270-23<br>
-            TEL <a href="tel:0505538-6957">050-5538-6957</a>（平日 9:00〜18:00）<br>
+            TEL <a href="tel:05055386957">050-5538-6957</a>（平日 9:00〜18:00）<br>
             <a href="mailto:info@reaf-official.com">info@reaf-official.com</a>
           </address>
         </div>
@@ -218,8 +219,8 @@
             <li><a href="service.html">Service</a></li>
             <li><a href="cases.html">Cases</a></li>
             <li><a href="company.html">Company</a></li>
-            <li><a href="message.html">Message</a></li>
-            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
           </ul>
         </nav>
       </div>
@@ -227,6 +228,10 @@
     </div>
   </div>
 </footer>
+<div class="fcta" id="fcta">
+  <a class="btn btn--primary fcta__btn" href="contact.html">ご相談はこちら<span class="btn__circle"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  <a class="btn btn--secondary fcta__btn" href="service.html">サービスを見る<span class="btn__circle"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+</div>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

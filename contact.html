@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>お問い合わせ | リーフ株式会社</title>
+<meta name="description" content="リーフ株式会社（Re:af）へのお問い合わせ。広報・ホームページの相談、AI・業務効率化の相談。ご相談は無料です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/v5.css">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" type="image/png" href="assets/img/favicon_reaf_2026.png">
+<link rel="apple-touch-icon" href="assets/img/favicon_reaf_2026.png">
+</head>
+<body>
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a class="logo" href="index.html"><img src="assets/img/logo_reaf_2026.png" alt="Re:af リーフ株式会社" width="480" height="173"></a>
+    <button class="header__toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="メニューを開く">
+      <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="グローバルナビゲーション">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="service.html">SERVICE</a></li>
+        <li><a class="nav__link" href="cases.html">CASES</a></li>
+        <li><a class="nav__link" href="company.html">COMPANY</a></li>
+        <li><a class="btn btn--primary btn--sm" href="contact.html" aria-current="page">CONTACT<span class="btn__circle"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="section page-head">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <h1 class="sec-head__en">CONTACT</h1>
+        <p class="sec-head__ja">お問い合わせ</p>
+      </div>
+    </div>
+    <p class="contact__title">まずは、現状を聞かせてください。</p>
+    <p class="lead lead--mt">ご相談は無料です。オンラインでも対応します。広報・ホームページのこと、AI・業務効率化のこと、どちらからでもどうぞ。</p>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container">
+    <div class="contact-layout">
+
+      <div class="form-notice" role="note">
+        <p class="form-notice__title">フォームは準備中です</p>
+        <p>いまはメール・お電話でお問い合わせください。</p>
+        <p class="form-notice__links">
+          <a class="btn btn--primary" href="mailto:info@reaf-official.com">info@reaf-official.com<span class="btn__circle"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a class="btn btn--secondary" href="tel:05055386957">050-5538-6957<span class="btn__circle"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        </p>
+        <p class="form-notice__note">お電話は平日 9:00〜18:00 に承ります。</p>
+      </div>
+
+      <!-- 送信先は system-build で実装（action・method・スパム対策・サンクスページ・GA4 のコンバージョン計測） -->
+      <form class="form" id="contact-form" action="#" method="post" novalidate>
+        <fieldset class="form__group">
+          <legend class="form__label">ご相談の種類<span class="form__req">必須</span></legend>
+          <div class="form__choices">
+            <label class="choice"><input type="radio" name="type" value="koho" required> <span>広報・ホームページの相談</span></label>
+            <label class="choice"><input type="radio" name="type" value="ai"> <span>AI・業務効率化の相談</span></label>
+            <label class="choice"><input type="radio" name="type" value="other"> <span>その他</span></label>
+          </div>
+        </fieldset>
+
+        <div class="form__group">
+          <label class="form__label" for="f-company">会社名</label>
+          <input class="form__input" id="f-company" name="company" type="text" autocomplete="organization">
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="f-name">お名前<span class="form__req">必須</span></label>
+          <input class="form__input" id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="form__row">
+          <div class="form__group">
+            <label class="form__label" for="f-email">メールアドレス<span class="form__req">必須</span></label>
+            <input class="form__input" id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="f-tel">電話番号</label>
+            <input class="form__input" id="f-tel" name="tel" type="tel" autocomplete="tel">
+          </div>
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="f-body">ご相談内容<span class="form__req">必須</span></label>
+          <p class="form__hint" id="f-body-hint">ご紹介の方は、紹介者のお名前をお書きください。</p>
+          <textarea class="form__input form__textarea" id="f-body" name="body" rows="8" aria-describedby="f-body-hint" required></textarea>
+        </div>
+        <div class="form__group">
+          <label class="choice"><input type="checkbox" name="agree" required> <span><a href="privacy.html">プライバシーポリシー</a>に同意する</span></label>
+        </div>
+        <div class="form__submit">
+          <button class="btn btn--primary" type="submit" disabled aria-describedby="f-submit-note">送信する<span class="btn__circle"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <p class="form__hint" id="f-submit-note">準備中：いまはメール（<a href="mailto:info@reaf-official.com">info@reaf-official.com</a>）・お電話（<a href="tel:05055386957">050-5538-6957</a>）でお問い合わせください。</p>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer__box">
+      <div class="footer__grid">
+        <div>
+          <a class="logo" href="index.html"><img src="assets/img/logo_reaf_2026_white.png" alt="Re:af リーフ株式会社" width="480" height="173"></a>
+          <p class="footer__name">リーフ株式会社</p>
+          <address class="footer__addr">
+            〒677-0043 兵庫県西脇市下戸田270-23<br>
+            TEL <a href="tel:05055386957">050-5538-6957</a>（平日 9:00〜18:00）<br>
+            <a href="mailto:info@reaf-official.com">info@reaf-official.com</a>
+          </address>
+        </div>
+        <nav class="footer__nav" aria-label="フッターナビゲーション">
+          <ul>
+            <li><a href="service.html">Service</a></li>
+            <li><a href="cases.html">Cases</a></li>
+            <li><a href="company.html">Company</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__copy">© リーフ株式会社</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -134,10 +134,10 @@
     sync();
   });
 
-  /* ⑦ お問い合わせ：?type=koho / ai / other で種別を選んだ状態にする */
+  /* ⑦ お問い合わせ：?type=koho / ai / web / other で種別を選んだ状態にする（web は 2026/12/29 追加） */
   var form = document.getElementById('contact-form');
   if (form) {
-    var m = /[?&]type=(koho|ai|other)\b/.exec(window.location.search);
+    var m = /[?&]type=(koho|ai|web|other)\b/.exec(window.location.search);
     if (m) {
       var r = form.querySelector('input[name="type"][value="' + m[1] + '"]');
       if (r) { r.checked = true; }

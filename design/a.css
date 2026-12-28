@@ -1,0 +1,146 @@
+/* 案A 紙面（エディトリアル）
+   大きな明朝の見出し・12 段組の非対称・細い罫線と番号。色は白地＋チャコール、緑は番号と要の一点だけ。
+   見出し書体に Noto Serif JP を足す（デザインルール v3 は Noto Sans JP のみ＝採用時にルールを改訂） */
+.d-a { --serif: "Noto Serif JP", "Hiragino Mincho ProN", serif; }
+.d-a main { color: var(--c-text); }
+
+.d-a .t-sec { padding: 96px 0; border-top: 1px solid var(--c-text); }
+.d-a .t-sec--feat { border-top: 0; padding-top: 120px; }
+@media (min-width: 768px) { .d-a .t-sec { padding: 140px 0; } }
+@media (min-width: 1280px) {
+  .d-a .t-sec { padding: 160px 0; }
+  .d-a .t-sec--feat { padding-top: 200px; }
+  .d-a .t-sec--client { padding: 120px 0; }
+}
+
+/* 見出し：番号・英字・和文を左の細い柱に。本文は 4 段目から */
+.d-a .t-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 48px; }
+.d-a .t-head__no { font-family: Inter, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .1em; color: var(--c-accent-strong); }
+.d-a .t-head__en { font-family: Inter, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--c-gray1); order: 3; }
+.d-a .t-head__ja { font-family: var(--serif); font-size: 15px; font-weight: 600; letter-spacing: .1em; }
+@media (min-width: 1280px) {
+  .d-a .t-sec > .container { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+  .d-a .t-sec > .container > * { grid-column: 4 / 13; }
+  .d-a .t-sec > .container > .t-head { grid-column: 1 / 4; grid-row: 1 / span 20; flex-direction: column; gap: 8px; align-self: start; position: sticky; top: 120px; margin: 0; }
+  .d-a .t-head__en { order: 0; }
+}
+
+.d-a .t-state { font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.5; letter-spacing: .02em; }
+@media (min-width: 768px) { .d-a .t-state { font-size: 44px; } }
+@media (min-width: 1280px) { .d-a .t-state { font-size: 56px; line-height: 1.45; } }
+.d-a .t-state--sm { margin-bottom: 64px; }
+
+/* 02 悩み：2 段の罫線リスト */
+.d-a .t-worry__title { font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.5; }
+@media (min-width: 1280px) { .d-a .t-worry__title { font-size: 48px; } }
+.d-a .t-worry__list { margin-top: 48px; border-top: 1px solid var(--c-text); }
+.d-a .t-worry__list li { display: flex; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--c-gray3); font-size: 17px; font-weight: 500; letter-spacing: .06em; }
+.d-a .t-worry__n { font-family: Inter, sans-serif; font-size: 12px; color: var(--c-gray2); letter-spacing: .1em; }
+@media (min-width: 768px) { .d-a .t-worry__list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+.d-a .t-bridge { margin-top: 120px; font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: .06em; }
+@media (min-width: 1280px) { .d-a .t-bridge { font-size: 32px; } }
+
+/* 3 つの入口：索引の行 */
+.d-a .t-groups { margin-top: 40px; border-top: 1px solid var(--c-text); }
+.d-a .t-g { border-bottom: 1px solid var(--c-text); }
+.d-a .t-g a { display: grid; gap: 12px 32px; padding: 40px 0; color: var(--c-text);
+  grid-template-areas: "no" "verb" "cat" "img" "text" "items" "go";
+  background: linear-gradient(var(--c-light), var(--c-light)) no-repeat 0 0 / 0 100%; transition: background-size .7s var(--ease); }
+.d-a .t-g a:hover { background-size: 100% 100%; }
+.d-a .t-g__no { grid-area: no; font-family: Inter, sans-serif; font-weight: 300; font-size: 40px; line-height: 1; color: var(--c-accent); }
+.d-a .t-g__verb { grid-area: verb; font-family: var(--serif); font-weight: 700; font-size: 44px; line-height: 1.15; }
+.d-a .t-g__cat { grid-area: cat; font-size: 13px; letter-spacing: .12em; color: var(--c-gray1); }
+.d-a .t-g__img { grid-area: img; display: block; aspect-ratio: 3 / 2; overflow: hidden; }
+.d-a .t-g__img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.15); transition: transform 1s var(--ease); }
+.d-a .t-g a:hover .t-g__img img { transform: scale(1.04); }
+.d-a .t-g__text { grid-area: text; font-size: 15px; line-height: 2.1; letter-spacing: .05em; }
+.d-a .t-g__items { grid-area: items; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; font-weight: 600; }
+.d-a .t-g__items span::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; background: var(--c-accent); vertical-align: 2px; }
+.d-a .t-g__go { grid-area: go; display: inline-flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 600; }
+@media (min-width: 1024px) {
+  .d-a .t-g a { grid-template-columns: 64px 1fr 300px; grid-template-areas: "no verb img" "no cat img" "no text img" "no items img" "no go img"; padding: 48px 0; align-items: start; }
+  .d-a .t-g__verb { font-size: 64px; }
+  .d-a .t-g__img { aspect-ratio: 4 / 3; }
+}
+
+/* 03 違い：新聞の対照表 */
+.d-a .t-diff__why { margin-top: 48px; display: grid; gap: 20px; font-size: 15px; line-height: 2.1; letter-spacing: .05em; color: var(--c-gray1); }
+@media (min-width: 1024px) { .d-a .t-diff__why { grid-template-columns: repeat(3, 1fr); gap: 0; } .d-a .t-diff__why p { padding: 0 24px; border-left: 1px solid var(--c-gray3); } .d-a .t-diff__why p:first-child { padding-left: 0; border-left: 0; } }
+.d-a .t-table { margin-top: 80px; overflow-x: auto; }
+.d-a .t-table table { min-width: 560px; border-top: 2px solid var(--c-text); border-bottom: 2px solid var(--c-text); }
+.d-a .t-table thead th { padding: 20px 16px; font-size: 13px; letter-spacing: .12em; border-bottom: 1px solid var(--c-text); }
+.d-a .t-table .t-col-gen { color: var(--c-gray1); font-weight: 500; }
+.d-a .t-table .t-col-reaf { font-family: Inter, sans-serif; font-size: 18px; color: var(--c-accent-strong); }
+.d-a .t-table tbody th { width: 120px; padding: 28px 16px; font-size: 13px; color: var(--c-gray1); font-weight: 500; }
+.d-a .t-table td { padding: 28px 16px; font-size: 15px; line-height: 1.9; border-top: 1px solid var(--c-gray3); }
+.d-a .t-table tbody tr:first-child td, .d-a .t-table tbody tr:first-child th { border-top: 0; }
+.d-a .t-table td:nth-child(2) { color: var(--c-gray1); text-decoration: line-through; text-decoration-color: var(--c-gray3); }
+.d-a .t-table td:nth-child(3) { font-family: var(--serif); font-size: 19px; font-weight: 600; background: var(--c-light); }
+.d-a .t-table tbody th { border-top: 1px solid var(--c-gray3); }
+
+/* 04 理由：大きな細い数字 */
+.d-a .t-points li { display: grid; grid-template-columns: 72px 1fr; gap: 8px 24px; padding: 40px 0; border-top: 1px solid var(--c-gray3); }
+.d-a .t-points li:first-child { border-top: 0; padding-top: 0; }
+.d-a .t-points__no { grid-row: span 2; font-family: Inter, sans-serif; font-weight: 300; font-size: 48px; line-height: 1; color: var(--c-accent); }
+.d-a .t-points h3 { font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.5; }
+.d-a .t-points p { font-size: 15px; line-height: 2.1; letter-spacing: .05em; max-width: 38em; }
+@media (min-width: 1280px) { .d-a .t-points li { grid-template-columns: 160px 1fr; } .d-a .t-points__no { font-size: 96px; } .d-a .t-points h3 { font-size: 32px; } }
+
+/* 05 顧客：社名の索引（3 列の表組み） */
+.d-a .t-client__intro { display: grid; gap: 32px; font-size: 16px; line-height: 2.1; }
+@media (min-width: 1024px) { .d-a .t-client__intro { grid-template-columns: 1fr auto; align-items: end; gap: 64px; } }
+.d-a .t-facts { display: flex; gap: 48px; }
+.d-a .t-facts dt { font-size: 12px; letter-spacing: .1em; color: var(--c-gray1); }
+.d-a .t-facts dd { margin: 0; font-family: var(--serif); font-size: 15px; }
+.d-a .t-facts b { font-family: Inter, sans-serif; font-weight: 300; font-size: 64px; line-height: 1.1; margin-right: 4px; }
+.d-a .t-clients { margin-top: 64px; border-top: 1px solid var(--c-text); }
+.d-a .t-clients li { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 18px 0; border-bottom: 1px solid var(--c-gray3); }
+.d-a .t-clients__name { font-family: var(--serif); font-size: 17px; font-weight: 600; }
+.d-a .t-clients__ind, .d-a .t-clients__svc { font-size: 13px; color: var(--c-gray1); }
+@media (min-width: 768px) { .d-a .t-clients li { grid-template-columns: 1.4fr 1fr 160px; align-items: baseline; } .d-a .t-clients__svc { text-align: right; } }
+.d-a .t-small { margin-top: 32px; font-size: 12px; line-height: 1.9; color: var(--c-gray2); }
+
+/* 06 コスト：左右 2 段の対照 */
+.d-a .t-cost { display: grid; gap: 48px; }
+@media (min-width: 1024px) { .d-a .t-cost { grid-template-columns: 1fr 1fr; gap: 0; } .d-a .t-cost__col--reaf { border-left: 1px solid var(--c-text); padding-left: 48px; } .d-a .t-cost__col--hire { padding-right: 48px; } }
+.d-a .t-cost__label { font-family: var(--serif); font-size: 22px; font-weight: 600; padding-bottom: 20px; border-bottom: 2px solid var(--c-text); }
+.d-a .t-cost__col--reaf .t-cost__label { color: var(--c-accent-strong); border-color: var(--c-accent); }
+.d-a .t-cost dl div { padding: 20px 0; border-bottom: 1px solid var(--c-gray3); }
+.d-a .t-cost dt { font-size: 12px; letter-spacing: .1em; color: var(--c-gray1); }
+.d-a .t-cost dd { margin: 6px 0 0; font-size: 16px; line-height: 1.8; }
+.d-a .t-cost__col--hire dd { color: var(--c-gray1); }
+.d-a .t-cost__col--reaf dd { font-weight: 600; }
+
+/* 07 相談 */
+.d-a .t-sec--contact { border-top-width: 3px; }
+.d-a .t-contact__lead { margin-top: 24px; font-size: 17px; letter-spacing: .06em; }
+.d-a .t-contact__btns { margin-top: 56px; display: grid; gap: 0; border-top: 1px solid var(--c-text); }
+@media (min-width: 1024px) { .d-a .t-contact__btns { grid-template-columns: 1.3fr 1fr; } .d-a .t-btn--mail { border-left: 1px solid var(--c-text); } }
+.d-a .t-btn { display: flex; align-items: center; gap: 16px; padding: 36px 24px; border-bottom: 1px solid var(--c-text); font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--c-text); transition: background-color .3s, color .3s; }
+.d-a .t-btn .arw { margin-left: auto; width: 48px; height: 48px; border: 1px solid currentColor; border-radius: 50%; }
+.d-a .t-btn__icon { width: 28px; height: 28px; flex: none; }
+.d-a .t-btn--line { background: var(--c-accent-strong); color: #fff; }
+.d-a .t-btn--line:hover { background: var(--c-text); }
+.d-a .t-btn--mail:hover { background: var(--c-light); }
+.d-a .t-contact__tel { margin-top: 32px; font-size: 14px; }
+
+/* 08 事例：縦罫で区切った段 */
+.d-a .t-sec--cases { padding-bottom: 120px; }
+.d-a .t-sec--cases .t-cases__top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; }
+.d-a .t-more { display: inline-flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 600; color: var(--c-text); border-bottom: 1px solid; padding-bottom: 6px; }
+.d-a .t-case { width: clamp(270px, 26vw, 360px); border-left: 1px solid var(--c-gray3); }
+.d-a .t-case:last-child { border-right: 1px solid var(--c-gray3); }
+.d-a .t-case a { display: flex; flex-direction: column; min-height: 420px; padding: 8px 28px 32px; color: var(--c-text); transition: background-color .4s; }
+.d-a .t-case a:hover { background: var(--c-light); }
+.d-a .t-case__no { font-family: Inter, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--c-gray1); }
+.d-a .t-case__tag { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--c-accent-strong); }
+.d-a .t-case__big { margin: 48px 0 16px; font-family: var(--serif); font-size: 18px; }
+.d-a .t-case__big b { font-family: Inter, sans-serif; font-weight: 300; font-size: 96px; line-height: 1; letter-spacing: -.02em; }
+.d-a .t-case__what { font-size: 14px; line-height: 1.9; }
+.d-a .t-case__who { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--c-text); font-family: var(--serif); font-size: 16px; font-weight: 600; }
+.d-a .t-case__who small { display: block; font-family: "Noto Sans JP", sans-serif; font-size: 12px; font-weight: 400; color: var(--c-gray1); }
+.d-a .t-sec--cases .t-hs { margin-top: 48px; }
+
+/* 固定ボタン：四角・罫線 */
+.d-a .fcta__btn { border-radius: 0; }
+.d-a .footer { margin-top: 0; }

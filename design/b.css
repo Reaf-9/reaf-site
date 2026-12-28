@@ -1,0 +1,151 @@
+/* 案B 水の道（自然物）
+   Hero の「しずく → 土 → 根 → 葉」をページの下までつなぐ。白い霧 → 土の中（濃い帯）→ 地上の光 → 木。
+   画像は Hero のキーフレーム（design/img/）。左端の細い線が、読んだところまで「水」として伸びる（design.js ④）。 */
+.d-b main { color: var(--c-text); position: relative; }
+.d-b .t-sec { position: relative; padding: 104px 0; overflow: hidden; }
+@media (min-width: 768px) { .d-b .t-sec { padding: 144px 0; } }
+@media (min-width: 1280px) { .d-b .t-sec { padding: 176px 0; } }
+
+/* 水の道（固定の細い線） */
+.t-flow { position: fixed; z-index: 50; left: 12px; top: 0; bottom: 0; width: 2px; pointer-events: none; }
+.t-flow span { position: absolute; left: 0; top: 0; width: 2px; height: calc(var(--flow, 0) * 100%); background: linear-gradient(to bottom, rgba(46,158,91,0), #2E9E5B 30%, #7FD3A0); border-radius: 2px; }
+.t-flow span::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 13px; transform: translateX(-50%); background: #2E9E5B; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; box-shadow: 0 0 12px rgba(46,158,91,.6); }
+@media (min-width: 1280px) { .t-flow { left: 32px; } }
+@media (prefers-reduced-motion: reduce) { .t-flow { display: none; } }
+
+/* 見出し：番号＋英字（小）→ 和文（大）。中央寄せ */
+.d-b .t-head { text-align: center; margin-bottom: 56px; }
+.d-b .t-head__no, .d-b .t-head__en { font-family: Inter, sans-serif; font-size: 13px; letter-spacing: .18em; color: var(--c-accent-strong); }
+.d-b .t-head__en { margin-left: 10px; text-transform: uppercase; }
+.d-b .t-head__ja { margin-top: 16px; font-size: 30px; font-weight: 500; letter-spacing: .12em; line-height: 1.5; }
+@media (min-width: 1280px) { .d-b .t-head__ja { font-size: 44px; } }
+.d-b .t-head__ja::after { content: ""; display: block; width: 1px; height: 48px; margin: 24px auto 0; background: linear-gradient(var(--c-accent), rgba(46,158,91,0)); }
+
+.d-b .t-state { font-size: 24px; font-weight: 500; line-height: 1.7; letter-spacing: .08em; text-align: center; }
+@media (min-width: 1280px) { .d-b .t-state { font-size: 36px; } }
+
+/* 02 特徴：霧の白。悩みは「しずく」の丸 */
+.d-b .t-sec--feat { background: linear-gradient(#fff 0, #fff 40%, #F4FAF6 100%); }
+.d-b .t-sec--feat::before { content: ""; position: absolute; right: -10%; top: 0; width: 60%; height: 720px; background: url(img/drop.jpg) center / cover; opacity: .35; -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent); mask-image: radial-gradient(closest-side, #000 30%, transparent); pointer-events: none; }
+.d-b .t-worry { position: relative; }
+.d-b .t-worry__title { text-align: center; font-size: 22px; font-weight: 500; letter-spacing: .1em; }
+@media (min-width: 1280px) { .d-b .t-worry__title { font-size: 28px; } }
+.d-b .t-worry__list { margin: 48px auto 0; max-width: 1040px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (min-width: 1024px) { .d-b .t-worry__list { grid-template-columns: repeat(3, 1fr); gap: 32px 40px; } }
+.d-b .t-worry__list li { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; aspect-ratio: 1; padding: 16%; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #fff 0, #fff 30%, #EEF7F2 75%, #DCEFE3 100%); box-shadow: inset 0 -12px 24px rgba(46,158,91,.08), 0 16px 40px rgba(35,41,46,.06); font-size: 14px; font-weight: 500; line-height: 1.7; letter-spacing: .04em; }
+@media (min-width: 1024px) { .d-b .t-worry__list li { font-size: 17px; } }
+.d-b .t-worry__n { display: block; margin-bottom: 8px; font-family: Inter, sans-serif; font-size: 12px; color: var(--c-accent-strong); letter-spacing: .1em; }
+.d-b .t-bridge { margin-top: 120px; text-align: center; font-size: 22px; font-weight: 500; letter-spacing: .1em; }
+@media (min-width: 1280px) { .d-b .t-bridge { font-size: 32px; } }
+
+/* 3 つの入口：葉の形に切り抜いた写真 */
+.d-b .t-groups { margin-top: 64px; display: grid; gap: 64px; }
+@media (min-width: 1024px) { .d-b .t-groups { grid-template-columns: repeat(3, 1fr); gap: 40px; } .d-b .t-g:nth-child(2) { margin-top: 80px; } .d-b .t-g:nth-child(3) { margin-top: 160px; } }
+.d-b .t-g a { display: flex; flex-direction: column; color: var(--c-text); }
+.d-b .t-g__img { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px 50% 8px 50%; }
+.d-b .t-g:nth-child(2) .t-g__img { border-radius: 50% 8px 50% 8px; }
+.d-b .t-g__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.d-b .t-g a:hover .t-g__img img { transform: scale(1.06); }
+.d-b .t-g__no { margin-top: 28px; font-family: Inter, sans-serif; font-size: 13px; letter-spacing: .18em; color: var(--c-accent-strong); }
+.d-b .t-g__verb { margin-top: 4px; font-size: 40px; font-weight: 500; letter-spacing: .1em; line-height: 1.3; }
+.d-b .t-g__cat { font-size: 13px; color: var(--c-gray1); letter-spacing: .1em; }
+.d-b .t-g__text { margin-top: 20px; font-size: 15px; line-height: 2.1; letter-spacing: .04em; }
+.d-b .t-g__items { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.d-b .t-g__items span { padding: 6px 14px; border-radius: 999px; border: 1px solid #B9DEC8; font-size: 12px; font-weight: 500; }
+.d-b .t-g__go { margin-top: 24px; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--c-accent-strong); }
+
+/* 03・04 土の中：濃い帯＋根の光 */
+.d-b .t-sec--diff, .d-b .t-sec--point { background: #23292E; color: #fff; }
+.d-b .t-sec--diff { background: linear-gradient(#F4FAF6 0, #23292E 220px); padding-top: 280px; }
+.d-b .t-sec--diff::before { content: ""; position: absolute; inset: 220px 0 0; background: url(img/roots.jpg) center top / cover; opacity: .28; pointer-events: none; }
+.d-b .t-sec--diff .container, .d-b .t-sec--point .container { position: relative; }
+.d-b .t-sec--diff .t-head__no, .d-b .t-sec--diff .t-head__en, .d-b .t-sec--point .t-head__no, .d-b .t-sec--point .t-head__en { color: #8FD6AA; }
+.d-b .t-diff__why { margin: 40px auto 0; max-width: 760px; display: grid; gap: 16px; text-align: center; font-size: 15px; line-height: 2.2; color: rgba(255,255,255,.86); }
+.d-b .t-table { margin: 72px auto 0; max-width: 1040px; overflow-x: auto; }
+.d-b .t-table table { min-width: 560px; border-collapse: separate; border-spacing: 0 12px; }
+.d-b .t-table thead th { padding: 0 24px 8px; font-size: 13px; letter-spacing: .14em; font-weight: 500; color: rgba(255,255,255,.7); }
+.d-b .t-table .t-col-reaf { color: #8FD6AA; font-family: Inter, sans-serif; font-size: 18px; }
+.d-b .t-table tbody th { width: 110px; padding: 24px; font-size: 12px; font-weight: 500; color: rgba(255,255,255,.6); letter-spacing: .1em; }
+.d-b .t-table td { padding: 24px; font-size: 15px; line-height: 1.9; }
+.d-b .t-table td:nth-child(2) { color: rgba(255,255,255,.62); background: rgba(255,255,255,.04); border-radius: 8px 0 0 8px; }
+.d-b .t-table td:nth-child(3) { font-size: 17px; font-weight: 500; background: linear-gradient(90deg, rgba(46,158,91,.30), rgba(46,158,91,.12)); border-left: 2px solid #2E9E5B; border-radius: 0 8px 8px 0; }
+
+.d-b .t-sec--point { background: linear-gradient(#23292E 0, #23292E 60%, #2B4A38 85%, #F4FAF6 100%); padding-bottom: 240px; }
+.d-b .t-points { display: grid; gap: 48px; max-width: 1080px; margin: 0 auto; }
+@media (min-width: 1024px) { .d-b .t-points { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+.d-b .t-points li { padding: 40px 32px; border-radius: 24px; background: rgba(255,255,255,.06); border: 1px solid rgba(143,214,170,.25); }
+.d-b .t-points__no { font-family: Inter, sans-serif; font-weight: 300; font-size: 56px; line-height: 1; color: #8FD6AA; }
+.d-b .t-points h3 { margin-top: 24px; font-size: 21px; font-weight: 500; line-height: 1.6; letter-spacing: .06em; }
+.d-b .t-points p { margin-top: 16px; font-size: 14px; line-height: 2.1; color: rgba(255,255,255,.84); }
+
+/* 05 顧客：地上の光 */
+.d-b .t-sec--client { background: #F4FAF6; }
+.d-b .t-client__intro { max-width: 760px; margin: 0 auto; text-align: center; font-size: 16px; line-height: 2.1; }
+.d-b .t-facts { margin-top: 40px; display: flex; justify-content: center; gap: 64px; }
+.d-b .t-facts dt { font-size: 12px; color: var(--c-gray1); letter-spacing: .1em; }
+.d-b .t-facts dd { margin: 0; font-size: 15px; }
+.d-b .t-facts b { font-family: Inter, sans-serif; font-weight: 300; font-size: 56px; color: var(--c-accent); margin-right: 4px; }
+.d-b .t-clients { margin: 64px auto 0; max-width: 1080px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.d-b .t-clients li { display: flex; flex-direction: column; padding: 18px 26px; border-radius: 999px; background: #fff; box-shadow: 0 6px 20px rgba(35,41,46,.05); text-align: center; }
+.d-b .t-clients__name { font-size: 15px; font-weight: 500; }
+.d-b .t-clients__ind { font-size: 12px; color: var(--c-gray1); }
+.d-b .t-clients__svc { display: none; }
+.d-b .t-small { margin-top: 32px; text-align: center; font-size: 12px; color: var(--c-gray2); }
+
+/* 06 コスト：2 つの「器」 */
+.d-b .t-sec--cost { background: linear-gradient(#F4FAF6, #fff); }
+.d-b .t-state--sm { margin-bottom: 64px; }
+.d-b .t-cost { display: grid; gap: 24px; max-width: 1080px; margin: 0 auto; }
+@media (min-width: 1024px) { .d-b .t-cost { grid-template-columns: 1fr 1fr; gap: 32px; } }
+.d-b .t-cost__col { padding: 40px 36px; border-radius: 32px; }
+.d-b .t-cost__col--hire { background: #fff; border: 1px solid var(--c-gray3); }
+.d-b .t-cost__col--reaf { background: url(img/leaf.jpg) right -40px top -40px / 60% auto no-repeat, #EEF7F2; border: 1px solid #B9DEC8; }
+.d-b .t-cost__label { font-size: 19px; font-weight: 500; letter-spacing: .08em; }
+.d-b .t-cost__col--reaf .t-cost__label { color: var(--c-accent-strong); }
+.d-b .t-cost dl { margin-top: 24px; }
+.d-b .t-cost dl div { padding: 16px 0; border-top: 1px solid rgba(35,41,46,.1); }
+.d-b .t-cost dt { font-size: 12px; color: var(--c-gray1); letter-spacing: .08em; }
+.d-b .t-cost dd { margin: 4px 0 0; font-size: 15px; line-height: 1.8; }
+.d-b .t-cost__col--reaf dd { font-weight: 500; }
+.d-b .t-cost__slot { border-radius: 12px; padding-inline: 12px !important; }
+
+/* 07 相談：木の全景 */
+.d-b .t-sec--contact { background: url(../assets/video/v2/hero-still.jpg) center 30% / cover; color: #fff; text-align: center; }
+.d-b .t-sec--contact::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(35,41,46,.55), rgba(35,41,46,.78)); }
+.d-b .t-sec--contact .container { position: relative; }
+.d-b .t-sec--contact .t-head__no, .d-b .t-sec--contact .t-head__en { color: #8FD6AA; }
+.d-b .t-contact__lead { margin-top: 20px; font-size: 16px; letter-spacing: .08em; }
+.d-b .t-contact__btns { margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.d-b .t-btn { display: inline-flex; align-items: center; gap: 14px; height: 72px; padding: 0 32px; border-radius: 999px; font-size: 17px; font-weight: 600; letter-spacing: .06em; transition: background-color .3s, color .3s; }
+.d-b .t-btn__icon { width: 24px; height: 24px; }
+.d-b .t-btn--line { background: #247A47; color: #fff; min-width: 320px; }
+.d-b .t-btn--line:hover { background: #fff; color: #23292E; }
+.d-b .t-btn--mail { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.6); }
+.d-b .t-btn--mail:hover { background: #fff; color: #23292E; }
+.d-b .t-contact__tel { margin-top: 28px; font-size: 14px; }
+.d-b .t-contact__tel a { color: #fff; }
+
+/* 08 事例 */
+.d-b .t-cases__top { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 16px; }
+.d-b .t-sec--cases .t-head { text-align: left; margin-bottom: 0; }
+.d-b .t-sec--cases .t-head__ja::after { margin-left: 0; }
+.d-b .t-more { display: inline-flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 600; color: var(--c-accent-strong); }
+.d-b .t-sec--cases .t-hs { margin-top: 48px; }
+.d-b .t-hs__track { gap: 24px; padding-bottom: 16px; }
+.d-b .t-case { width: clamp(270px, 24vw, 340px); }
+.d-b .t-case a { position: relative; display: flex; flex-direction: column; min-height: 440px; padding: 32px 28px; border-radius: 28px; color: #fff; overflow: hidden; background: #23292E url(img/rootlet.jpg) center / cover; isolation: isolate; }
+.d-b .t-case:nth-child(2n) a { background-image: url(img/surface.jpg); }
+.d-b .t-case a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(35,41,46,.55), rgba(35,41,46,.88)); transition: background .5s; }
+.d-b .t-case a:hover::before { background: linear-gradient(rgba(36,122,71,.6), rgba(35,41,46,.9)); }
+.d-b .t-case__no { font-family: Inter, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #8FD6AA; }
+.d-b .t-case__tag { margin-top: 6px; font-size: 12px; }
+.d-b .t-case__big { margin: auto 0 12px; font-size: 18px; }
+.d-b .t-case__big b { font-family: Inter, sans-serif; font-weight: 300; font-size: 88px; line-height: 1; }
+.d-b .t-case__what { font-size: 14px; line-height: 1.8; }
+.d-b .t-case__who { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.3); font-size: 15px; font-weight: 500; }
+.d-b .t-case__who small { display: block; font-size: 12px; color: rgba(255,255,255,.75); }
+.d-b .t-hs__foot .t-small { margin: 0; text-align: left; }
+.d-b .t-hs__btns button { color: var(--c-accent-strong); }
+
+.d-b .fcta__btn { border-radius: 999px; }
+@media (min-width: 1024px) { .d-b .t-g__img { aspect-ratio: 4 / 5; } }

@@ -850,7 +850,7 @@ main { color: var(--c-text); }
 .p-intro + .p-intro { margin-top: 16px; }
 .t-state + .p-intro { margin-top: 40px; }
 
-/* サービスのまとまり（伸ばす／削る／土台）の冒頭 */
+/* サービスのまとまり（伸ばす／整える／土台）の冒頭 */
 .p-group { display: grid; gap: 32px; }
 .p-group__img { aspect-ratio: 16 / 9; overflow: hidden; }
 .p-group__img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.15); }
@@ -1081,3 +1081,11 @@ main { color: var(--c-text); }
   .p-route { padding: 28px 20px; }
   .p-route__title { font-size: 18px; gap: 12px; }
 }
+
+/* トップ About（12/31）：動画の直後。木の循環の 1 文 → 一言 → 紹介文 */
+.t-about__cycle { margin-bottom: 40px; font-family: var(--serif); font-weight: 600; font-size: 16px; line-height: 2; letter-spacing: .06em; color: var(--c-gray1); }
+@media (min-width: 768px) { .t-about__cycle { font-size: 18px; } }
+.t-about__one { margin-top: 20px; font-family: var(--serif); font-weight: 600; font-size: 19px; line-height: 1.7; }
+@media (min-width: 768px) { .t-about__one { font-size: 24px; } }
+@media (min-width: 1280px) { .t-about__one { font-size: 28px; } }
+.t-about__one + .p-intro { margin-top: 40px; }

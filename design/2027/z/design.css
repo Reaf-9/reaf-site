@@ -1,0 +1,250 @@
+/* Z — 躍動。原稿と Hero は既存、面・文字・図形・写真配置だけを再設計。 */
+:root {
+  --z-black: #111111;
+  --z-white: #FFFFFF;
+  --z-green: #247A47;
+  --z-leaf: #2E9E5B;
+  --z-pale: #EEF7F2;
+  --z-gray: #C4C9CD;
+  --serif: "Noto Sans JP", sans-serif;
+  --content-max: 1320px;
+  --gutter: clamp(22px, 4.5vw, 72px);
+}
+body.design-z { color: var(--z-black); background: var(--z-white); font-family: Inter,"Noto Sans JP",sans-serif; overflow-x: clip; }
+.design-z:not(.page-index) .header { background: var(--z-white); border-bottom: 1px solid var(--z-gray); }
+.design-z .header.is-scrolled,.design-z .header.is-open { background: var(--z-white); }
+.design-z .nav__link { font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+.design-z .nav__link[aria-current="page"] { color: var(--z-green); }
+.design-z .btn { border-radius: 999px; font-weight: 800; }
+.design-z .btn--primary { background: var(--z-green); border-color: var(--z-green); }
+.design-z .btn--primary:hover { background: var(--z-black); border-color: var(--z-black); }
+.design-z .btn--secondary:hover { border-color: var(--z-green); color: var(--z-green); }
+/* 画面幅いっぱいの装飾帯。2つの同じ文を並べ、半分だけ移動する。 */
+.z-marquee { width: 100%; overflow: hidden; background: var(--z-green); border-top: 1px solid var(--z-green); border-bottom: 1px solid var(--z-green); }
+.z-marquee__track { display: flex; width: max-content; white-space: nowrap; }
+.z-marquee__track span { display: block; flex: none; padding: 10px 18px; color: transparent; -webkit-text-stroke: 1.5px var(--z-white); font: 900 clamp(46px,7.5vw,112px)/1.15 Inter,"Noto Sans JP",sans-serif; letter-spacing: -.065em; }
+@media (prefers-reduced-motion: no-preference) { .z-marquee__track { animation: z-flow 45s linear infinite; } @keyframes z-flow { to { transform: translateX(-50%); } } }
+/* 日本語の原稿の前に、既存の英字ラベルを大きく配置。 */
+.design-z .t-sec { position: relative; isolation: isolate; padding: clamp(88px,8vw,136px) 0 clamp(106px,9vw,152px); border-top: 0; overflow: clip; }
+.design-z .t-sec > .container { display: block; position: relative; z-index: 1; }
+.design-z .t-sec[data-ghost]::before { content: attr(data-ghost); position: absolute; left: max(-12px,calc((100vw - 1480px)/2)); top: 0; max-width: 100%; overflow: hidden; color: transparent; -webkit-text-stroke: 1px #C4C9CD; font: 900 clamp(88px,17vw,260px)/1 Inter,"Noto Sans JP",sans-serif; letter-spacing: -.095em; white-space: nowrap; opacity: .32; pointer-events: none; z-index: 0; }
+.design-z .t-sec.z-dark { background: var(--z-black); color: var(--z-white); --c-text: #FFFFFF; --c-gray1: #C4C9CD; --c-gray2: #C4C9CD; --c-gray3: #697076; --c-light: #23292E; --c-link: #FFFFFF; }
+.design-z .t-sec.z-dark[data-ghost]::before { -webkit-text-stroke-color: #FFFFFF; opacity: .13; }
+.design-z .t-sec.z-dark::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(34px,5vw,76px); background: var(--z-white); clip-path: polygon(0 66%,16% 75%,34% 92%,52% 100%,70% 90%,86% 70%,100% 40%,100% 100%,0 100%); z-index: 0; }
+.design-z .t-sec.z-dark .t-head__en,.design-z .t-sec.z-dark .t-head__ja,.design-z .t-sec.z-dark .t-head__no { color: var(--z-white); }
+.design-z .t-sec.z-dark .t-head__no { background: var(--z-green); }
+.design-z .t-head { display: flex; position: static; flex-direction: column; align-items: flex-start; gap: 10px; margin: 0 0 clamp(52px,6vw,92px); }
+.design-z .t-head__no { order: 0; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 34px; padding: 0 8px; border-radius: 999px; background: var(--z-pale); color: var(--z-green); font: 800 12px/1 Inter,sans-serif; }
+.design-z .t-head__en { order: 1; max-width: 100%; overflow-wrap: anywhere; font: 900 clamp(52px,8vw,118px)/.98 Inter,"Noto Sans JP",sans-serif; letter-spacing: -.09em; text-transform: uppercase; color: var(--z-black); }
+.design-z .t-head__ja { order: 2; font: 800 clamp(16px,1.7vw,23px)/1.45 "Noto Sans JP",sans-serif; letter-spacing: .04em; color: var(--z-green); }
+.design-z .t-state { font: 900 clamp(34px,4.7vw,72px)/1.3 "Noto Sans JP",sans-serif; letter-spacing: -.045em; }
+.design-z .p-head { position: relative; padding: calc(var(--header-h) + clamp(52px,7vw,108px)) 0 92px; overflow: clip; color: var(--z-white); background: var(--z-black); }
+.design-z .p-head::before { content: ""; position: absolute; width: min(64vw,880px); aspect-ratio: 1; right: -12%; top: -45%; border: clamp(40px,7vw,100px) solid var(--z-green); border-radius: 50%; opacity: .5; }
+.design-z .p-head > .container { display: block; position: relative; z-index: 1; }
+.design-z .p-head .t-head { margin-bottom: 40px; }
+.design-z .p-head .t-head__en { color: var(--z-white); font-size: clamp(70px,11vw,166px); }
+.design-z .p-head .t-head__ja { color: var(--z-leaf); }
+.design-z .p-head__title { max-width: 20em; font: 900 clamp(32px,4.8vw,70px)/1.36 "Noto Sans JP",sans-serif; letter-spacing: -.05em; }
+.design-z .p-head__lead { max-width: 47em; color: var(--z-white); }
+.design-z .p-head .p-notes { max-width: 52em; }
+.design-z .p-head .p-notes li { color: var(--z-gray); }
+.design-z .p-toc { gap: 10px; margin-top: 44px; padding: 0; border: 0; }
+.design-z .p-toc a { display: inline-flex; gap: 9px; align-items: center; padding: 10px 16px; border: 1px solid #697076; border-radius: 999px; background: var(--z-black); color: var(--z-white); font-weight: 700; }
+.design-z .p-toc a span { color: var(--z-leaf); }
+.design-z .p-toc a:hover { background: var(--z-green); border-color: var(--z-green); color: var(--z-white); }
+.design-z .p-toc a:hover span { color: var(--z-white); }
+/* Top: 循環の文章と、既存3カットをずらしたコラージュ。 */
+.design-z .t-sec--about { padding-top: 130px; }
+.design-z .t-sec--about .container { min-height: 660px; }
+.design-z .t-sec--about .container > :not(.t-head):not(.z-collage) { max-width: 52%; }
+.design-z .t-about__cycle { max-width: 37em; color: var(--z-gray); font-family: "Noto Sans JP",sans-serif; font-weight: 700; }
+.design-z .t-about__one { max-width: 25em; font-family: "Noto Sans JP",sans-serif; font-weight: 800; }
+.design-z .t-sec--about .p-intro { color: var(--z-white); }
+.z-collage { position: absolute; right: var(--gutter); top: 25px; width: min(42%,550px); height: 550px; }
+.z-collage img { position: absolute; width: 70%; height: 53%; object-fit: cover; border-radius: 18px; box-shadow: 0 16px 34px #111111; border: 7px solid var(--z-white); }
+.z-collage img:nth-child(1) { top: 1%; right: 4%; transform: rotate(5deg); }
+.z-collage img:nth-child(2) { top: 30%; left: 1%; transform: rotate(-6deg); }
+.z-collage img:nth-child(3) { top: 52%; right: -2%; transform: rotate(4deg); }
+/* 課題と3つの入口。写真は既存のsceneのみ。 */
+.design-z .t-worry__title { font: 900 clamp(28px,3vw,42px)/1.4 "Noto Sans JP",sans-serif; }
+.design-z .t-worry__list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 36px; border: 0; }
+.design-z .t-worry__list li { display: block; min-height: 130px; padding: 24px; border: 0; border-radius: 14px; background: var(--z-pale); font-size: 16px; font-weight: 700; }
+.design-z .t-worry__n { display: block; margin-bottom: 12px; color: var(--z-green); font-weight: 900; }
+.design-z .t-bridge { margin-top: 88px; padding-left: 22px; border-left: 8px solid var(--z-green); font-family: "Noto Sans JP",sans-serif; font-weight: 900; }
+.design-z .t-groups { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; margin-top: 42px; padding-bottom: 110px; border: 0; }
+.design-z .t-g { min-width: 0; border: 0; }
+.design-z .t-g:nth-child(2) { transform: translateY(44px); }
+.design-z .t-g:nth-child(3) { transform: translateY(88px); }
+.design-z .t-g a { display: flex; flex-direction: column; align-items: stretch; gap: 14px; height: 100%; padding: 20px 20px 26px; border: 1px solid var(--z-gray); border-radius: 18px; background: var(--z-white); color: var(--z-black); transition: transform .3s ease,box-shadow .3s ease,border-color .3s ease; }
+.design-z .t-g a:hover { transform: translateY(-8px); border-color: var(--z-green); box-shadow: 0 20px 42px #C4C9CD; }
+.design-z .t-g__img { order: -1; aspect-ratio: 1.35; border-radius: 12px; margin-bottom: 8px; }
+.design-z .t-g:nth-child(2) .t-g__img { transform: rotate(-2deg); }
+.design-z .t-g:nth-child(3) .t-g__img { transform: rotate(2deg); }
+.design-z .t-g__img img { filter: none; }
+.design-z .t-g__no { font-size: 36px; font-weight: 900; color: var(--z-green); }
+.design-z .t-g__verb { font: 900 clamp(34px,3.6vw,54px)/1.13 "Noto Sans JP",sans-serif; letter-spacing: -.05em; }
+.design-z .t-g__cat { font-weight: 800; color: var(--z-green); }
+.design-z .t-g__text { flex: 1; line-height: 1.9; }
+.design-z .t-g__go { padding-top: 15px; border-top: 1px solid var(--z-gray); color: var(--z-green); font-weight: 900; }
+/* 対比・理由・実績の数字。 */
+.design-z .t-diff__why { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.design-z .t-diff__why p { padding: 24px; border: 1px solid #697076; border-radius: 14px; color: var(--z-white); }
+.design-z .t-table { margin-top: 58px; border-radius: 14px; }
+.design-z .t-table table { border-top: 3px solid var(--z-green); border-bottom: 3px solid var(--z-green); }
+.design-z .t-table td:nth-child(2) { text-decoration: none; }
+.design-z .t-table td:nth-child(3) { font-family: "Noto Sans JP",sans-serif; font-size: 16px; font-weight: 800; }
+.design-z .t-points { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.design-z .t-points li,.design-z .t-points li:first-child { display: block; padding: 28px; border: 0; border-radius: 14px; background: var(--z-black); color: var(--z-white); }
+.design-z .t-points__no { display: block; margin-bottom: 40px; font-size: 72px; font-weight: 900; color: var(--z-leaf); }
+.design-z .t-points h3 { font: 900 24px/1.4 "Noto Sans JP",sans-serif; }
+.design-z .t-points p { margin-top: 15px; }
+.design-z .t-facts b { font-weight: 900; color: var(--z-leaf); }
+.design-z .t-clients { border-top: 2px solid currentColor; }
+.design-z .t-clients li { padding: 19px 12px; border-color: #697076; }
+.design-z .t-clients li:hover { background: #23292E; }
+.design-z .t-clients__name { font-family: "Noto Sans JP",sans-serif; font-weight: 800; }
+.design-z .t-cost { gap: 18px; }
+.design-z .t-cost__col { padding: 28px; border: 1px solid var(--z-gray); border-radius: 16px; }
+.design-z .t-cost__col--reaf { border: 3px solid var(--z-green); background: var(--z-pale); }
+.design-z .t-cost__label { font-family: "Noto Sans JP",sans-serif; font-weight: 900; }
+.design-z .t-sim__frame { border-radius: 16px; }
+/* 相談面は黒と緑の斜めのブロック。ボタンはピル。 */
+.design-z .t-sec--contact { background: linear-gradient(146deg,#111111 0%,#111111 62%,#247A47 62%,#247A47 100%) !important; }
+.design-z .t-sec--contact .t-head__en { font-size: clamp(62px,9vw,140px); }
+.design-z .t-contact__lead { max-width: 40em; }
+.design-z .t-contact__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 900px; margin-top: 50px; border: 0; }
+.design-z .t-btn { border: 0; border-radius: 999px; padding: 26px 28px; font: 800 clamp(17px,1.7vw,22px)/1.4 "Noto Sans JP",sans-serif; }
+.design-z .t-btn--line { background: var(--z-green); color: var(--z-white); }
+.design-z .t-btn--line:hover { background: var(--z-black); }
+.design-z .t-btn--mail { background: var(--z-white); color: var(--z-black); }
+.design-z .t-btn--mail:hover { color: var(--z-green); background: var(--z-white); }
+.design-z .t-contact__types a,.design-z .t-contact__tel a { color: var(--z-white); }
+.design-z .t-contact__types span { color: var(--z-gray); }
+.design-z .t-case { width: clamp(280px,29vw,390px); margin-right: 14px; border: 0; border-radius: 16px; background: var(--z-pale); overflow: hidden; }
+.design-z .t-case:last-child { border: 0; }
+.design-z .t-case a { padding: 30px; min-height: 470px; }
+.design-z .t-case__big b { font-weight: 900; color: var(--z-green); }
+.design-z .t-case__who { font-family: "Noto Sans JP",sans-serif; font-weight: 800; }
+/* 下層：サービスの写真と図表。 */
+.design-z .p-group { gap: 52px; align-items: center; }
+.design-z .p-group__img { aspect-ratio: 1.2; transform: translateY(20px) rotate(2deg); border: 10px solid var(--z-white); border-radius: 20px; box-shadow: 15px 15px 0 var(--z-green); }
+.design-z .z-dark .p-group__img { border-color: #23292E; }
+.design-z .p-group__img img { filter: none; }
+.design-z .p-group__verb { font: 900 clamp(48px,6vw,88px)/1.1 "Noto Sans JP",sans-serif; letter-spacing: -.06em; }
+.design-z .p-index { margin-top: 60px; border-top: 3px solid currentColor; }
+.design-z .p-index > li { border-color: var(--z-gray); }
+.design-z .p-index__verb { font-family: "Noto Sans JP",sans-serif; font-weight: 900; }
+.design-z .z-dark .p-index a { color: var(--z-white); }
+.design-z .p-item { border-top: 3px solid currentColor; margin-top: clamp(76px,9vw,128px); }
+.design-z .p-item__no { display: inline-block; padding: 8px 16px; border-radius: 999px; color: var(--z-white); background: var(--z-green); font-weight: 900; }
+.design-z .p-item__title { font: 900 clamp(31px,4vw,56px)/1.25 "Noto Sans JP",sans-serif; letter-spacing: -.05em; }
+.design-z .p-item__catch,.design-z .p-sub,.design-z .p-flow__title,.design-z .p-monthly h4 { font-family: "Noto Sans JP",sans-serif; font-weight: 800; }
+.design-z .p-sub::before { height: 4px; background: var(--z-green); }
+.design-z .p-tbl table { border-top: 3px solid currentColor; }
+.design-z .p-tbl th,.design-z .p-tbl td { overflow-wrap: anywhere; }
+.design-z .p-tbl--plans thead th:not(:first-child) { font-family: "Noto Sans JP",sans-serif; }
+.design-z .p-list li::before { border-radius: 50%; background: var(--z-leaf); }
+.design-z .p-num li::before,.design-z .p-flow li::before { color: var(--z-leaf); font-weight: 900; }
+.design-z .p-strong { border-left: 5px solid var(--z-green); }
+.design-z .p-more { border-color: currentColor; }
+.design-z .p-more > summary { font-weight: 800; }
+.design-z .p-flow { border-top: 3px solid currentColor; }
+.design-z .p-faq dt { font-family: "Noto Sans JP",sans-serif; font-weight: 800; }
+/* 事例は縦並びの大型カード。実写真がないため明示した撮影予定枠を使う。 */
+.design-z .p-cases { display: grid; gap: clamp(82px,9vw,140px); }
+.design-z .p-case,.design-z .p-case:first-child { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,1fr); grid-template-areas: "photo side" "main main"; gap: 28px clamp(24px,5vw,76px); padding: 0 0 80px; border: 0; border-bottom: 1px solid var(--z-gray); }
+.design-z .p-case:nth-child(even) { grid-template-areas: "side photo" "main main"; }
+.design-z .z-case-photo { grid-area: photo; display: grid; place-items: center; align-self: start; aspect-ratio: 1.55; padding: 20px; border-radius: 18px; color: #5C6369; background: #C4C9CD; font: 700 14px/1.5 "Noto Sans JP",sans-serif; letter-spacing: .07em; }
+.design-z .p-case:nth-child(odd) .z-case-photo { transform: rotate(-1.5deg); }
+.design-z .p-case:nth-child(even) .z-case-photo { transform: rotate(1.5deg); }
+.design-z .p-case__side { grid-area: side; align-self: center; }
+.design-z .p-case__main { grid-area: main; margin-top: 12px; }
+.design-z .p-case__no { font-weight: 900; font-size: 16px; color: var(--z-green); }
+.design-z .p-case__name { font: 900 clamp(26px,3.3vw,46px)/1.25 "Noto Sans JP",sans-serif; letter-spacing: -.05em; }
+.design-z .p-case__big b { font-size: clamp(76px,10vw,156px); font-weight: 900; color: var(--z-green); }
+.design-z .p-case__what { font-weight: 700; }
+.design-z .p-dl { border-top: 3px solid currentColor; }
+.design-z .p-case__voice li { border-left-width: 5px; font-family: "Noto Sans JP",sans-serif; font-weight: 700; }
+.design-z .p-voice { padding: 30px; border: 1px solid var(--z-gray); border-radius: 16px; }
+.design-z .p-voices { gap: 16px; border: 0; }
+.design-z .p-voice blockquote { font-family: "Noto Sans JP",sans-serif; font-weight: 800; }
+/* 会社概要・問い合わせ・法務。 */
+.design-z .p-msg__photo { max-width: 820px; aspect-ratio: 1.45; border-radius: 20px; box-shadow: 22px 22px 0 var(--z-green); margin-bottom: 42px; }
+.design-z .p-msg__title { font: 900 clamp(31px,4vw,56px)/1.4 "Noto Sans JP",sans-serif; }
+.design-z .p-msg__body strong { font-family: "Noto Sans JP",sans-serif; font-weight: 900; }
+.design-z .p-ideas { border-top: 3px solid currentColor; }
+.design-z .p-ideas dd { font-family: "Noto Sans JP",sans-serif; font-weight: 900; }
+.design-z .ph { border-radius: 18px; background: #C4C9CD; }
+.design-z .p-routes { gap: 16px; border: 0; }
+.design-z .p-routes > * + * { border: 0; }
+.design-z .p-route { border: 0; border-radius: 18px; }
+.design-z .p-route__title { font-family: "Noto Sans JP",sans-serif; font-weight: 900; }
+.design-z .p-route--line { background: var(--z-green); }
+.design-z .p-route--form { background: var(--z-pale); color: var(--z-black); }
+.design-z .p-route--form:hover { background: var(--z-white); color: var(--z-black); }
+.design-z .p-contact-other a { color: var(--z-white); }
+.design-z .form-notice { border-top: 5px solid var(--z-green); border-radius: 16px; }
+.design-z .form-notice__title { font-family: "Noto Sans JP",sans-serif; font-weight: 900; }
+.design-z .form__input { border-radius: 12px; }
+.design-z .form__input:focus { border-color: var(--z-green); }
+.design-z .form__choices { gap: 10px; border: 0; }
+.design-z .choice { padding: 14px; border: 1px solid var(--z-gray); border-radius: 12px; }
+.design-z .form__agree .choice { border: 0; }
+.design-z .p-policy h2 { font-family: "Noto Sans JP",sans-serif; font-weight: 900; }
+.design-z .footer { background: var(--z-white); }
+.design-z .footer__box { border-radius: 28px 28px 0 0; }
+.design-z .fcta { gap: 8px; }
+.design-z .fcta__btn { border-radius: 999px; box-shadow: 0 8px 24px #C4C9CD; }
+@media (min-width: 768px) { .design-z .t-cost { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1099px) {
+  .design-z .t-groups { grid-template-columns: 1fr; padding-bottom: 0; }
+  .design-z .t-g:nth-child(2),.design-z .t-g:nth-child(3) { transform: none; }
+  .design-z .t-g a { display: grid; grid-template-columns: minmax(0,1fr) 40%; grid-template-areas: "no img" "verb img" "cat img" "text img" "items img" "go img"; }
+  .design-z .t-g__img { order: 0; grid-area: img; }
+  .design-z .t-g__no { grid-area: no; }
+  .design-z .t-g__verb { grid-area: verb; }
+  .design-z .t-g__cat { grid-area: cat; }
+  .design-z .t-g__text { grid-area: text; }
+  .design-z .t-g__items { grid-area: items; }
+  .design-z .t-g__go { grid-area: go; }
+}
+@media (max-width: 767px) {
+  :root { --gutter: 22px; }
+  .design-z .t-sec { padding: 80px 0 108px; }
+  .design-z .t-sec[data-ghost]::before { font-size: 96px; top: 16px; }
+  .design-z .t-head { margin-bottom: 50px; }
+  .design-z .t-head__en { font-size: clamp(50px,13vw,76px); overflow-wrap: anywhere; }
+  .design-z .p-head { padding: calc(var(--header-h) + 55px) 0 72px; }
+  .design-z .p-head::before { width: 400px; right: -270px; top: -155px; border-width: 50px; }
+  .design-z .p-head .t-head__en { font-size: clamp(62px,17vw,100px); }
+  .design-z .p-head__title { font-size: clamp(31px,8.5vw,42px); }
+  .design-z .p-toc { gap: 8px; }
+  .design-z .p-toc a { font-size: 12px; padding: 8px 12px; }
+  .design-z .t-sec--about { padding-top: 90px; }
+  .design-z .t-sec--about .container { min-height: 0; }
+  .design-z .t-sec--about .container > :not(.t-head):not(.z-collage) { max-width: 100%; }
+  .design-z .t-about__cycle,.design-z .t-about__one,.design-z .t-sec--about .p-intro { max-width: 100%; }
+  .z-collage { position: relative; right: auto; top: auto; width: min(100%,410px); height: 340px; margin: 50px auto 0; }
+  .z-collage img { width: 62%; height: 52%; border-width: 5px; }
+  .design-z .t-worry__list,.design-z .t-diff__why,.design-z .t-points { grid-template-columns: 1fr; }
+  .design-z .t-worry__list li { min-height: 0; }
+  .design-z .t-diff__why p { padding: 20px; border: 1px solid #697076 !important; }
+  .design-z .t-g a { display: flex; padding: 18px 18px 26px; }
+  .design-z .t-g__img { order: -1; width: 100%; }
+  .design-z .t-g__verb { font-size: 42px; }
+  .design-z .t-points__no { font-size: 54px; margin-bottom: 20px; }
+  .design-z .t-cost__col { padding: 22px; }
+  .design-z .t-contact__btns { grid-template-columns: 1fr; }
+  .design-z .t-btn { padding: 21px 18px; }
+  .design-z .t-case { width: min(82vw,330px); }
+  .design-z .p-group__img { transform: none; margin: 0 12px 20px 0; }
+  .design-z .p-case,.design-z .p-case:first-child,.design-z .p-case:nth-child(even) { display: grid; grid-template-columns: minmax(0,1fr); grid-template-areas: "photo" "side" "main"; gap: 22px; padding-bottom: 70px; }
+  .design-z .z-case-photo { aspect-ratio: 1.6; transform: none !important; }
+  .design-z .p-case__main { margin-top: 0; }
+  .design-z .p-case__big b { font-size: 84px; }
+  .design-z .p-msg__photo { box-shadow: 12px 12px 0 var(--z-green); }
+  .design-z .fcta__btn { min-width: 0; padding: 0 10px; font-size: 12px; box-shadow: none; }
+  .design-z .fcta__btn .btn__circle { display: none; }
+  .design-z .fcta { padding-inline: 7px; }
+}
+@media (prefers-reduced-motion: reduce) { .z-marquee__track,.design-z .t-g a,.design-z [data-r] { animation: none !important; transition: none !important; transform: none !important; } }
